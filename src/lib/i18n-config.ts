@@ -37,9 +37,9 @@ export function removeLocaleFromPath(pathname: string): string {
 }
 
 // Add locale to path
-export function addLocaleToPath(pathname: string, locale: Locale): string {
-  // Don't add default locale to path
-  if (locale === i18n.defaultLocale) {
+export function addLocaleToPath(pathname: string, locale: Locale | null | undefined): string {
+  // Don't add default locale to path (null/undefined means "we're on a non-localised route" = default)
+  if (!locale || locale === i18n.defaultLocale) {
     return removeLocaleFromPath(pathname)
   }
 

@@ -54,5 +54,47 @@
     "types": ["resource"],
     "color": "orange",
     "description": "Code libraries"
+  },
+  {
+    "id": "writing",
+    "name": "AI Writing",
+    "types": ["resource", "article"],
+    "color": "blue",
+    "description": "AI copywriting and long-form writing tools"
+  },
+  {
+    "id": "seo",
+    "name": "SEO",
+    "types": ["resource", "article"],
+    "color": "green",
+    "description": "Keyword research, content optimisation and rank tracking"
+  },
+  {
+    "id": "voice",
+    "name": "Voice & Audio",
+    "types": ["resource", "article"],
+    "color": "purple",
+    "description": "Text-to-speech, voice cloning and audio cleanup"
+  },
+  {
+    "id": "video",
+    "name": "Video",
+    "types": ["resource", "article"],
+    "color": "red",
+    "description": "AI video editing and generation"
+  },
+  {
+    "id": "design",
+    "name": "Design",
+    "types": ["resource", "article"],
+    "color": "orange",
+    "description": "Graphics, images and thumbnails"
+  },
+  {
+    "id": "builder",
+    "name": "Site Builders",
+    "types": ["resource", "article"],
+    "color": "blue",
+    "description": "No-code and design-to-website builders"
   }
 ]

@@ -3,6 +3,9 @@ import Link from 'next/link'
 import { ArrowLeft, ChevronRight } from 'lucide-react'
 import { getDictionary } from '@/lib/get-dictionary'
 import { i18n, addLocaleToPath } from '@/lib/i18n-config'
+import { AffiliateBanner } from '@/components/AffiliateDisclosure'
+import { articleJsonLd } from '@/lib/jsonld'
+import { seoMetadata } from '@/lib/seo'
 
 export async function generateStaticParams() {
   // This would need to be populated with actual slugs
@@ -11,21 +14,28 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const postData = await getPostData(params.slug)
-  return {
+  return seoMetadata(params.lang, `/posts/${params.slug}`, {
     title: `${postData.title}`,
-    description: postData.description || `Read about ${postData.title} on GitBase`,
-  }
+    description: postData.description || `Read about ${postData.title}`,
+  })
 }
 
 export default async function Post({ params }) {
   const dict = await getDictionary(params.lang)
   const postData = await getPostData(params.slug)
+  const jsonLd = articleJsonLd(postData, params.lang)
 
   const homePath = addLocaleToPath('/', params.lang)
   const postsPath = addLocaleToPath('/posts', params.lang)
 
   return (
     <article className="container mx-auto px-4 py-12 max-w-3xl">
+      {/* Article JSON-LD built from the post's own frontmatter -> safe to inline */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       {/* Breadcrumb navigation */}
       <nav className="flex items-center text-sm text-gray-500 mb-6">
         <Link href={homePath} className="hover:text-blue-600">{dict.navigation.home}</Link>
@@ -44,6 +54,9 @@ export default async function Post({ params }) {
           <p className="text-gray-800">{postData.description}</p>
         )}
       </div>
+
+      {/* Auto disclosure banner for posts flagged with `affiliate: true` in frontmatter */}
+      {postData.affiliate && <AffiliateBanner lang={params.lang} />}
 
       {/* Article content */}
       <div

@@ -1,8 +1,8 @@
-import fs from 'fs'
-import path from 'path'
 import ResourceList from '@/components/ResourceList'
 import { getDictionary } from '@/lib/get-dictionary'
 import { i18n } from '@/lib/i18n-config'
+import { getLocalResources, resourceItemList } from '@/lib/jsonld'
+import { seoMetadata } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }))
@@ -11,21 +11,24 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const dict = await getDictionary(params.lang)
 
-  return {
+  return seoMetadata(params.lang, '/resources', {
     title: dict.resources.title,
-    description: 'Explore our curated list of resources for web development, GitHub, and more.',
-  }
+    description:
+      'Hand-tested AI tools for writing, SEO, voice, video and design — ranked, with pricing and current coupons.',
+  })
 }
 
 export default async function Resources({ params }) {
-  const dict = await getDictionary(params.lang)
-  const resourcesPath = path.join(process.cwd(), 'data', 'json', 'resources.json')
-  const allResources = JSON.parse(fs.readFileSync(resourcesPath, 'utf8'))
-  // Filter out deleted resources
-  const resources = allResources.filter(resource => !resource.deleted)
+  const resources = getLocalResources()
+  const jsonLd = resourceItemList(params.lang)
 
   return (
     <div className="container mx-auto py-12">
+      {/* JSON-LD built from our own resources.json (static config data) -> safe to inline */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <ResourceList resources={resources} showMoreLink={false} />
     </div>
   )

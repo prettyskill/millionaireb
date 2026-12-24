@@ -2,6 +2,7 @@ import ArticleList from '@/components/ArticleList'
 import { getSortedPostsData } from '@/lib/posts'
 import { getDictionary } from '@/lib/get-dictionary'
 import { i18n } from '@/lib/i18n-config'
+import { seoMetadata } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }))
@@ -10,14 +11,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const dict = await getDictionary(params.lang)
 
-  return {
+  return seoMetadata(params.lang, '/posts', {
     title: dict.articles.title,
-    description: 'Read our latest articles on web development, GitHub tips, and best practices.',
-  }
+    description: 'Buying guides, head-to-head comparisons and hands-on reviews of the tools we recommend.',
+  })
 }
 
 export default async function Articles({ params }) {
-  const dict = await getDictionary(params.lang)
   const allPostsData = getSortedPostsData()
 
   return (

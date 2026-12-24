@@ -1,10 +1,10 @@
 {
-  "name": "GitBase12",
-  "title": "GitBase - Open Source Dynamic Website CMS Without Database",
-  "description": "A Next.js site with Tailwind & Shadcn/UI, using GitHub API for content management. No database needed for dynamic updates.",
-  "slogan": "Open Source Dynamic Website CMS Without Database",
-  "intro": "GitBase is a dynamic, database-free website built with Next.js, Tailwind CSS, and Shadcn/UI, featuring a content management system powered by the GitHub API for seamless updates and administration.",
-  "url": "https://gitbase.app",
-  "author": "GitBase",
-  "footerText": "GitBase. All rights reserved."
+  "name": "ToolPick",
+  "title": "ToolPick — AI tools we actually use, tested and ranked",
+  "description": "Honest reviews and head-to-head comparisons of AI tools for writing, SEO, voice, video and design. Prices, coupons and scores re-checked every quarter.",
+  "slogan": "Tested by hand, ranked by results",
+  "intro": "Every tool on this site was used for real work before it made the list. Affiliate links are disclosed on every page and always go through our own /go/ redirect.",
+  "url": "http://localhost:3100",
+  "author": "ToolPick Editorial",
+  "footerText": "ToolPick. Some links are affiliate links."
 }

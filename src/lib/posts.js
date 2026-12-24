@@ -75,10 +75,10 @@ export async function getPostData(slug) {
   return {
     slug,
     contentHtml,
+    ...matterResult.data,
     title: matterResult.data.title,
     description: matterResult.data.description,
     date: matterResult.data.date,
-    // ... any other fields you want to include
   };
 }
 
