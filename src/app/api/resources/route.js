@@ -12,24 +12,49 @@ const repo = process.env.GITHUB_REPO;
 const githubPath = 'data/json/resources.json';
 const localPath = path.join(process.cwd(), 'data', 'json', 'resources.json');
 
-async function getResourcesFromGitHub() {
-  try {
-    const { data } = await octokit.repos.getContent({
-      owner,
-      repo,
-      path: githubPath,
-    });
+// GitHub-as-CMS only when the repo is actually configured; otherwise the admin
+// panel falls back to the local data file so it still works offline / locally.
+const githubConfigured = () => !!(process.env.GITHUB_TOKEN && owner && repo);
 
-    const content = Buffer.from(data.content, 'base64').toString('utf8');
-    return JSON.parse(content);
-  } catch (error) {
-    console.error('Error fetching resources from GitHub:', error);
-    throw error;
-  }
+async function getResourcesFromGitHub() {
+  const { data } = await octokit.repos.getContent({
+    owner,
+    repo,
+    path: githubPath,
+  });
+  return { resources: JSON.parse(Buffer.from(data.content, 'base64').toString('utf8')), sha: data.sha };
 }
 
 function getLocalResources() {
   return JSON.parse(fs.readFileSync(localPath, 'utf8'));
+}
+
+// Returns { resources, sha } — sha is null when reading the local file.
+async function readResources() {
+  if (githubConfigured()) {
+    try {
+      return await getResourcesFromGitHub();
+    } catch (error) {
+      console.error('Error fetching resources from GitHub, falling back to local file:', error.message);
+    }
+  }
+  return { resources: getLocalResources(), sha: null };
+}
+
+async function writeResources(resources, sha, message) {
+  if (githubConfigured() && sha) {
+    await octokit.repos.createOrUpdateFileContents({
+      owner,
+      repo,
+      path: githubPath,
+      message,
+      content: Buffer.from(JSON.stringify(resources, null, 2)).toString('base64'),
+      sha,
+    });
+  } else {
+    // No GitHub repo configured: write the local data file directly (local / self-host only).
+    fs.writeFileSync(localPath, JSON.stringify(resources, null, 2) + '\n', 'utf8');
+  }
 }
 
 export async function GET(req) {
@@ -39,14 +64,8 @@ export async function GET(req) {
   const includeDeleted = searchParams.get('includeDeleted') === 'true';
 
   try {
-    let resources;
-
-    if (source === 'github') {
-      resources = await getResourcesFromGitHub();
-    } else {
-      // Default to local file for homepage
-      resources = getLocalResources();
-    }
+    const { resources: all } = await readResources();
+    let resources = all;
 
     // Filter out deleted resources unless explicitly requested
     if (!includeDeleted) {
@@ -74,24 +93,8 @@ export async function POST(req) {
   const updatedResources = await req.json();
 
   try {
-    const { data: currentFile } = await octokit.repos.getContent({
-      owner,
-      repo,
-      path: githubPath,
-    });
-
-    await octokit.repos.createOrUpdateFileContents({
-      owner,
-      repo,
-      path: githubPath,
-      message: 'Update resources',
-      content: Buffer.from(JSON.stringify(updatedResources, null, 2)).toString('base64'),
-      sha: currentFile.sha,
-    });
-
-    // Update local file as well
-    //fs.writeFileSync(localPath, JSON.stringify(updatedResources, null, 2));
-
+    const { sha } = await readResources();
+    await writeResources(updatedResources, sha, 'Update resources');
     return NextResponse.json(updatedResources);
   } catch (error) {
     console.error('Error updating resources:', error);
@@ -114,16 +117,7 @@ export async function DELETE(req) {
   }
 
   try {
-    const { data: currentFile } = await octokit.repos.getContent({
-      owner,
-      repo,
-      path: githubPath,
-    });
-
-    const content = Buffer.from(currentFile.content, 'base64').toString('utf8');
-    let resources = JSON.parse(content);
-
-    // Mark resource as deleted
+    const { resources, sha } = await readResources();
     const resourceIndex = parseInt(index);
     if (resourceIndex >= 0 && resourceIndex < resources.length) {
       resources[resourceIndex] = {
@@ -132,15 +126,7 @@ export async function DELETE(req) {
         deletedAt: new Date().toISOString()
       };
 
-      await octokit.repos.createOrUpdateFileContents({
-        owner,
-        repo,
-        path: githubPath,
-        message: `Soft delete resource: ${resources[resourceIndex].name}`,
-        content: Buffer.from(JSON.stringify(resources, null, 2)).toString('base64'),
-        sha: currentFile.sha,
-      });
-
+      await writeResources(resources, sha, `Soft delete resource: ${resources[resourceIndex].name}`);
       return NextResponse.json({ message: 'Resource moved to trash' });
     }
 
@@ -165,19 +151,10 @@ export async function PATCH(req) {
   }
 
   try {
-    const { data: currentFile } = await octokit.repos.getContent({
-      owner,
-      repo,
-      path: githubPath,
-    });
-
-    const content = Buffer.from(currentFile.content, 'base64').toString('utf8');
-    let resources = JSON.parse(content);
-
+    const { resources, sha } = await readResources();
     const resourceIndex = parseInt(index);
 
     if (action === 'restore') {
-      // Restore resource
       if (resourceIndex >= 0 && resourceIndex < resources.length) {
         resources[resourceIndex] = {
           ...resources[resourceIndex],
@@ -185,32 +162,14 @@ export async function PATCH(req) {
           deletedAt: undefined
         };
 
-        await octokit.repos.createOrUpdateFileContents({
-          owner,
-          repo,
-          path: githubPath,
-          message: `Restore resource: ${resources[resourceIndex].name}`,
-          content: Buffer.from(JSON.stringify(resources, null, 2)).toString('base64'),
-          sha: currentFile.sha,
-        });
-
+        await writeResources(resources, sha, `Restore resource: ${resources[resourceIndex].name}`);
         return NextResponse.json({ message: 'Resource restored' });
       }
     } else if (action === 'permanentDelete') {
-      // Permanently delete: remove from array
       if (resourceIndex >= 0 && resourceIndex < resources.length) {
         const deletedResource = resources[resourceIndex];
         resources.splice(resourceIndex, 1);
-
-        await octokit.repos.createOrUpdateFileContents({
-          owner,
-          repo,
-          path: githubPath,
-          message: `Permanently delete resource: ${deletedResource.name}`,
-          content: Buffer.from(JSON.stringify(resources, null, 2)).toString('base64'),
-          sha: currentFile.sha,
-        });
-
+        await writeResources(resources, sha, `Permanently delete resource: ${deletedResource.name}`);
         return NextResponse.json({ message: 'Resource permanently deleted' });
       }
     }

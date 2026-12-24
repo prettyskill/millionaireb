@@ -12,8 +12,15 @@
     "rating_count": 1820,
     "coupon": "JASPER20",
     "best_for": "Marketing teams that need on-brand long-form copy at scale",
-    "pros": ["Strong brand-voice controls", "Long-form editor with SEO mode", "Team collaboration built in"],
-    "cons": ["Pricier than single-purpose writers", "Credit limits on the entry plan"],
+    "pros": [
+      "Strong brand-voice controls",
+      "Long-form editor with SEO mode",
+      "Team collaboration built in"
+    ],
+    "cons": [
+      "Pricier than single-purpose writers",
+      "Credit limits on the entry plan"
+    ],
     "category": "writing",
     "review_slug": "best-ai-writing-tools",
     "updated_at": "2026-12-20",
@@ -32,8 +39,15 @@
     "rating_count": 940,
     "coupon": "",
     "best_for": "Solo bloggers and small sites that publish a lot for cheap",
-    "pros": ["Low entry price", "Large template library", "Fast article writer"],
-    "cons": ["Output needs editing", "Support is slow on the cheap plan"],
+    "pros": [
+      "Low entry price",
+      "Large template library",
+      "Fast article writer"
+    ],
+    "cons": [
+      "Output needs editing",
+      "Support is slow on the cheap plan"
+    ],
     "category": "writing",
     "review_slug": "best-ai-writing-tools",
     "updated_at": "2026-12-18",
@@ -52,8 +66,15 @@
     "rating_count": 2100,
     "coupon": "SURFER15",
     "best_for": "Anyone writing 4+ SEO articles a month",
-    "pros": ["Best-in-class content score", "Keyword clusters", "Detailed audit for existing posts"],
-    "cons": ["Expensive for beginners", "Over-optimising is easy if you chase the score"],
+    "pros": [
+      "Best-in-class content score",
+      "Keyword clusters",
+      "Detailed audit for existing posts"
+    ],
+    "cons": [
+      "Expensive for beginners",
+      "Over-optimising is easy if you chase the score"
+    ],
     "category": "seo",
     "review_slug": "best-ai-writing-tools",
     "updated_at": "2026-12-22",
@@ -72,8 +93,15 @@
     "rating_count": 4300,
     "coupon": "",
     "best_for": "Agencies and in-house SEO teams doing competitor research",
-    "pros": ["Largest keyword database", "Strong competitor traffic data", "Free tier gives real data"],
-    "cons": ["Very expensive", "Overkill for a first site"],
+    "pros": [
+      "Largest keyword database",
+      "Strong competitor traffic data",
+      "Free tier gives real data"
+    ],
+    "cons": [
+      "Very expensive",
+      "Overkill for a first site"
+    ],
     "category": "seo",
     "review_slug": "best-ai-writing-tools",
     "updated_at": "2026-12-14",
@@ -92,8 +120,15 @@
     "rating_count": 1560,
     "coupon": "",
     "best_for": "YouTube faceless channels and course creators",
-    "pros": ["Best voice quality", "Cheap entry tier", "API for automation"],
-    "cons": ["Character limits bite fast", "Strict voice-clone consent rules"],
+    "pros": [
+      "Best voice quality",
+      "Cheap entry tier",
+      "API for automation"
+    ],
+    "cons": [
+      "Character limits bite fast",
+      "Strict voice-clone consent rules"
+    ],
     "category": "voice",
     "review_slug": "best-ai-writing-tools",
     "updated_at": "2026-12-19",
@@ -112,8 +147,15 @@
     "rating_count": 1180,
     "coupon": "DESCRIPT10",
     "best_for": "Podcasters and talking-head video editors",
-    "pros": ["Transcript-based editing is fast", "Studio sound removes noise", "Good for long recordings"],
-    "cons": ["Heavy on CPU/RAM", "Free tier is limited"],
+    "pros": [
+      "Transcript-based editing is fast",
+      "Studio sound removes noise",
+      "Good for long recordings"
+    ],
+    "cons": [
+      "Heavy on CPU/RAM",
+      "Free tier is limited"
+    ],
     "category": "video",
     "review_slug": "best-ai-writing-tools",
     "updated_at": "2026-12-10",
@@ -132,8 +174,15 @@
     "rating_count": 6200,
     "coupon": "",
     "best_for": "Anyone producing social images, thumbnails or ad creatives",
-    "pros": ["Easiest to learn", "Huge template library", "Free tier is genuinely usable"],
-    "cons": ["Not a serious print-design tool", "Pro features are subscription-only"],
+    "pros": [
+      "Easiest to learn",
+      "Huge template library",
+      "Free tier is genuinely usable"
+    ],
+    "cons": [
+      "Not a serious print-design tool",
+      "Pro features are subscription-only"
+    ],
     "category": "design",
     "review_slug": "best-ai-writing-tools",
     "updated_at": "2026-12-06",
@@ -152,8 +201,15 @@
     "rating_count": 760,
     "coupon": "",
     "best_for": "Landing pages and review sites built by designers",
-    "pros": ["Very strong SEO basics", "Very fast pages", "Real CMS support"],
-    "cons": ["Monthly cost per site", "Custom code sandbox is limited"],
+    "pros": [
+      "Very strong SEO basics",
+      "Very fast pages",
+      "Real CMS support"
+    ],
+    "cons": [
+      "Monthly cost per site",
+      "Custom code sandbox is limited"
+    ],
     "category": "builder",
     "review_slug": "best-ai-writing-tools",
     "updated_at": "2026-12-15",

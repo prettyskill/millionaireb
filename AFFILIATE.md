@@ -66,8 +66,12 @@ npm run build && npx next start -p 3100
 }
 ```
 
-注意：`/admin` 后台的「Add resource」表单只认 `name/description/url/category` 四个字段，
-正经录产品请直接改 JSON（或自己把表单扩上）。
+`/admin` 后台（http://localhost:3100/admin）的 Resource Management 已经支持上面**全部字段**：
+新增/编辑都是整表单（Name、Slug、Official URL、Affiliate URL、Network、Commission、Price from、
+Rating、Rating count、Coupon、Best for、Category、Pros/Cons 每行一条、Review slug、Updated at、
+Featured），保存时自动 slug 去重校验、自动把 pros/cons 转成数组、丢掉空字段。
+GitHub 未配置（没有 `GITHUB_TOKEN`/`GITHUB_OWNER`/`GITHUB_REPO`）时，后台读写自动退回本地
+`data/json/resources.json`，所以本地也能直接用；配好三个变量后同一套按钮就改成提交 GitHub commit。
 
 ## 上线前还要补的
 
